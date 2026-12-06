@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-23T17:43:14Z",
-  "updated": "2026-07-02T00:54:34Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -62,14 +62,14 @@
           "direction": "input",
           "type": "data",
           "width": 1,
-          "description": "TL-UL host-to-device (tl_h2d_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL host-to-device (tl_h2d_t struct) — connect to xbar slave port"
         },
         {
           "name": "tl_o",
           "direction": "output",
           "type": "data",
           "width": 1,
-          "description": "TL-UL device-to-host (tl_d2h_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL device-to-host (tl_d2h_t struct) — connect to xbar slave port"
         }
       ]
     },
@@ -86,14 +86,14 @@
           "direction": "input",
           "type": "data",
           "width": 1,
-          "description": "TL-UL host-to-device (tl_h2d_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL host-to-device (tl_h2d_t struct) — connect to xbar slave port"
         },
         {
           "name": "tl_o",
           "direction": "output",
           "type": "data",
           "width": 1,
-          "description": "TL-UL device-to-host (tl_d2h_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL device-to-host (tl_d2h_t struct) — connect to xbar slave port"
         }
       ]
     },
@@ -110,14 +110,14 @@
           "direction": "input",
           "type": "data",
           "width": 1,
-          "description": "TL-UL host-to-device (tl_h2d_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL host-to-device (tl_h2d_t struct) — connect to xbar slave port"
         },
         {
           "name": "tl_o",
           "direction": "output",
           "type": "data",
           "width": 1,
-          "description": "TL-UL device-to-host (tl_d2h_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL device-to-host (tl_d2h_t struct) — connect to xbar slave port"
         }
       ]
     },
@@ -134,14 +134,14 @@
           "direction": "input",
           "type": "data",
           "width": 1,
-          "description": "TL-UL host-to-device (tl_h2d_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL host-to-device (tl_h2d_t struct) — connect to xbar slave port"
         },
         {
           "name": "tl_o",
           "direction": "output",
           "type": "data",
           "width": 1,
-          "description": "TL-UL device-to-host (tl_d2h_t struct) \u2014 connect to xbar slave port"
+          "description": "TL-UL device-to-host (tl_d2h_t struct) — connect to xbar slave port"
         }
       ]
     },
@@ -248,24 +248,81 @@
   },
   "dependencies": [
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for design verification"
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "prim_util_pkg",
-      "type": "library",
-      "description": "Utility package for parameter calculations"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:arbiter"
     },
     {
-      "name": "prim_mubi_pkg",
-      "type": "library",
-      "description": "Multi-bit utility package for integrity checks"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:assert"
     },
     {
-      "name": "top_pkg",
-      "type": "library",
-      "description": "Top-level package for system-wide constants"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:blanker"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:fifo"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi_pkg"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:secded"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sparse_fsm"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-rv-dm",
+      "type": "ip",
+      "fileset": "lowrisc:ip:jtag_pkg"
+    },
+    {
+      "name": "lowrisc:prim:buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -352,5 +409,241 @@
     "rtl/tlul_sram_byte.sv",
     "vyges-additions/tlul_master_cmd_intg_wrap.sv",
     "vyges-additions/tlul_slave_rsp_intg_wrap.sv"
-  ]
+  ],
+  "filesets": {
+    "lowrisc:tlul:adapter_dmi": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_dmi.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:secded",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:trans_intg"
+      ]
+    },
+    "lowrisc:tlul:adapter_host": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_host.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:trans_intg",
+        "lowrisc:virtual_constants:top_pkg"
+      ]
+    },
+    "lowrisc:tlul:adapter_racl": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_racl.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:request_loopback",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:tlul:adapter_reg": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_reg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:secded",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:trans_intg"
+      ]
+    },
+    "lowrisc:tlul:adapter_reg_racl": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_reg_racl.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:secded",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:adapter_reg",
+        "lowrisc:tlul:request_loopback",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:tlul:adapter_vh": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_vh.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:secded",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:trans_intg"
+      ]
+    },
+    "lowrisc:tlul:adapter_sram": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_sram_byte.sv",
+        "rtl/tlul_adapter_sram.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:tlul:common"
+      ]
+    },
+    "lowrisc:tlul:adapter_sram_racl": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_adapter_sram_racl.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:adapter_racl",
+        "lowrisc:tlul:adapter_sram",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:tlul:common": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_fifo_sync.sv",
+        "rtl/tlul_fifo_async.sv",
+        "rtl/tlul_assert.sv",
+        "rtl/tlul_err.sv",
+        "rtl/tlul_assert_multiple.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:fifo",
+        "lowrisc:tlul:headers",
+        "lowrisc:tlul:trans_intg"
+      ]
+    },
+    "lowrisc:tlul:headers": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_pkg",
+        "lowrisc:prim:secded",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:tlul:jtag_dtm": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_jtag_dtm.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:mubi",
+        "lowrisc:tlul:adapter_host",
+        "lowrisc:ip:jtag_pkg"
+      ]
+    },
+    "lowrisc:tlul:request_loopback": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_request_loopback.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:common"
+      ]
+    },
+    "lowrisc:tlul:socket_1n": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_err_resp.sv",
+        "rtl/tlul_socket_1n.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:headers",
+        "lowrisc:tlul:common"
+      ]
+    },
+    "lowrisc:tlul:socket_m1": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_socket_m1.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:arbiter",
+        "lowrisc:tlul:common",
+        "lowrisc:tlul:headers"
+      ]
+    },
+    "lowrisc:tlul:sram2tlul": {
+      "type": "rtl",
+      "files": [
+        "rtl/sram2tlul.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:tlul:common"
+      ]
+    },
+    "rtl": {
+      "type": "rtl",
+      "files": [],
+      "depends": [
+        "lowrisc:tlul:socket_1n",
+        "lowrisc:tlul:socket_m1",
+        "lowrisc:tlul:adapter_sram",
+        "lowrisc:tlul:adapter_sram_racl",
+        "lowrisc:tlul:adapter_reg",
+        "lowrisc:tlul:adapter_reg_racl",
+        "lowrisc:tlul:adapter_dmi",
+        "lowrisc:tlul:jtag_dtm",
+        "lowrisc:tlul:sram2tlul",
+        "lowrisc:tlul:lc_gate",
+        "lowrisc:tlul:request_loopback"
+      ]
+    },
+    "lowrisc:tlul:lc_gate": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_lc_gate.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:blanker",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:tlul:common"
+      ]
+    },
+    "lowrisc:tlul:trans_intg": {
+      "type": "rtl",
+      "files": [
+        "rtl/tlul_data_integ_enc.sv",
+        "rtl/tlul_data_integ_dec.sv",
+        "rtl/tlul_cmd_intg_gen.sv",
+        "rtl/tlul_cmd_intg_chk.sv",
+        "rtl/tlul_rsp_intg_gen.sv",
+        "rtl/tlul_rsp_intg_chk.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:secded",
+        "lowrisc:tlul:headers"
+      ]
+    }
+  }
 }
